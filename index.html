@@ -1,456 +1,352 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <title>PhD System - Sustainability & Strategic Flexibility</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
-    body, html { margin: 0; padding: 0; min-height: 100%; background: #f0f4f8; color: #222; }
-
-    .lang-btn {
-      position: fixed;
-      top: 12px;
-      left: 12px;
-      z-index: 9999;
-      padding: 8px 18px;
-      background: #1976d2;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 14px;
+    :root {
+      --primary: #0f4c75;
+      --primary-light: #1b6ca8;
+      --accent: #0f9b8e;
+      --accent-soft: #e6f6f4;
+      --bg-page: #f0f4f8;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 76, 117, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 76, 117, 0.10);
+      --radius: 12px;
     }
 
-    /* شاشة الدخول */
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', 'Inter', Tahoma, Arial, sans-serif;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(15, 155, 142, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(15, 76, 117, 0.07) 0%, transparent 40%),
+        var(--bg-page);
+      color: var(--text-main);
+    }
+
+    /* شاشة الدخول بخلفية متدرجة أنيقة */
     .login-wrap {
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px;
+      padding: 24px;
+      background: linear-gradient(135deg, #0b3c5d 0%, #0f4c75 45%, #0f9b8e 100%);
     }
     .login-box {
-      background: #fff;
-      padding: 35px 30px;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-      width: 380px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 40px 32px;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      width: 400px;
       max-width: 95%;
+      border: 1px solid rgba(255, 255, 255, 0.6);
     }
-    .login-box h2 { margin-top: 0; text-align: center; color: #1976d2; }
-    .login-box label { display: block; margin: 12px 0 5px; font-weight: bold; font-size: 14px; }
+    .login-box h2 {
+      margin: 0 0 24px;
+      text-align: center;
+      color: var(--primary);
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .login-box label {
+      display: block;
+      margin: 14px 0 6px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-main);
+    }
     .login-box input {
       width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
       font-size: 14px;
+      background: #f8fafc;
+      transition: all 0.2s ease;
+    }
+    .login-box input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(15, 155, 142, 0.15);
     }
     .login-box button {
       width: 100%;
-      margin-top: 20px;
-      padding: 12px;
-      background: #1976d2;
+      margin-top: 24px;
+      padding: 13px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff;
       border: none;
-      border-radius: 6px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .login-box button:hover { background: #1565c0; }
-
-    /* الشاشة الرئيسية */
-    .app-wrap {
-      max-width: 1200px;
-      margin: 60px auto 30px;
-      padding: 0 15px;
-    }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: center;
-      margin-bottom: 15px;
-    }
-    .tab-btn {
-      padding: 10px 14px;
-      background: #222;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: bold;
-    }
-    .tab-btn.active {
-      background: #1976d2;
-      color: #fff;
-    }
-    .tab-btn.results-tab.active {
-      background: #2e7d32;
-    }
-
-    .card {
-      background: #fff;
-      padding: 20px;
       border-radius: 10px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 16px rgba(15, 76, 117, 0.25);
+    }
+    .login-box button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(15, 76, 117, 0.35);
     }
 
-    .sub-tabs {
+    /* الشريط العلوي AppBar */
+    .app-bar {
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 60%, var(--accent) 100%);
+      color: #fff;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      box-shadow: 0 4px 16px rgba(15, 76, 117, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .app-bar-title {
+      font-size: 21px;
+      font-weight: 700;
+      text-align: center;
+      flex: 1;
+      letter-spacing: 0.2px;
+    }
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 7px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: all 0.2s ease;
+    }
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    /* شريط القوائم المنسدلة */
+    .menu-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 18px;
-      border-bottom: 2px solid #eee;
-      padding-bottom: 12px;
+      justify-content: center;
+      padding: 6px 10px;
+      margin: 22px auto;
+      max-width: 1320px;
+      gap: 4px;
+      position: relative;
+      z-index: 500;
     }
-    .sub-btn {
-      padding: 8px 14px;
-      background: #e3f2fd;
-      color: #1565c0;
-      border: 1px solid #bbdefb;
-      border-radius: 5px;
+    .menu-item {
+      position: relative;
+      padding: 10px 15px;
       cursor: pointer;
-      font-weight: bold;
-      font-size: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
     }
-    .sub-btn.active {
-      background: #1565c0;
+    .menu-item:hover {
+      background: var(--accent-soft);
+      color: var(--primary);
+    }
+    .menu-item.active-menu {
+      background: var(--primary);
       color: #fff;
     }
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      min-width: 250px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      z-index: 999;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    html[dir="rtl"] .dropdown { right: 0; }
+    html[dir="ltr"] .dropdown { left: 0; }
+    .menu-item:hover .dropdown { display: block; }
+    .dropdown-item {
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      border-bottom: 1px solid #f1f5f9;
+      text-align: start;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .dropdown-item:last-child { border-bottom: none; }
+    .dropdown-item:hover {
+      background: var(--accent-soft);
+      color: var(--primary);
+    }
+    .dropdown-item.active-sub {
+      background: #e0f2fe;
+      color: var(--primary);
+      font-weight: 800;
+    }
 
-    .scale-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 15px;
-    }
-    .scale-box {
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      padding: 15px;
-      background: #fafafa;
-    }
-    .scale-box h4 { margin: 0 0 12px; color: #1976d2; }
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
-    .field input {
-      width: 100%;
-      padding: 8px;
-      border: 1px solid #bbb;
-      border-radius: 4px;
-      font-size: 14px;
-    }
-    .scale-total {
-      margin-top: 10px;
-      padding: 8px;
-      background: #e8f5e9;
-      border-radius: 4px;
-      font-weight: bold;
-      color: #2e7d32;
-      text-align: center;
+    /* محتوى الصفحة */
+    .main-container {
+      max-width: 1320px;
+      margin: 0 auto 48px;
+      padding: 0 16px;
     }
 
-    .sub-summary {
-      margin-top: 18px;
-      padding: 12px;
-      background: #fff8e1;
-      border: 1px solid #ffe082;
-      border-radius: 6px;
-      font-weight: bold;
+    /* بطاقات المقاييس */
+    .scale-header {
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      color: #fff;
+      padding: 14px 18px;
       text-align: center;
+      font-weight: 700;
       font-size: 15px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      margin-top: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .scale-body {
+      background: var(--bg-card);
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 var(--radius) var(--radius);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      align-items: end;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (max-width: 850px) {
+      .scale-body { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+      .scale-body { grid-template-columns: 1fr; }
+    }
+    .field-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 7px;
+      color: var(--text-muted);
+      min-height: 22px;
+    }
+    .field-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field-card:focus-within {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(15, 155, 142, 0.14);
+    }
+    .field-card input, .total-box {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--text-main);
+    }
+    .total-box {
+      background: var(--accent-soft);
+      font-weight: 800;
+      color: var(--primary);
+      text-align: center;
+      font-size: 16px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
+    /* شاشة النتائج */
+    .res-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-inline-start: 5px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
-    th, td {
-      border: 1px solid #ddd;
-      padding: 10px;
+    .res-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .res-main-title {
+      width: 210px;
+      font-weight: 800;
       text-align: center;
-      font-size: 14px;
+      color: var(--primary);
+      font-size: 16px;
     }
-    th { background: #1976d2; color: #fff; }
-    tr:nth-child(even) { background: #f9f9f9; }
-    .total-row { background: #e8f5e9 !important; font-weight: bold; font-size: 15px; color: #1b5e20; }
+    .res-main-total {
+      width: 130px;
+      font-weight: 800;
+      text-align: center;
+      font-size: 18px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      padding: 12px;
+      border-radius: 10px;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 76, 117, 0.2);
+    }
+    .res-sub-list {
+      flex: 1;
+      min-width: 280px;
+    }
+    .res-sub-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      margin-bottom: 6px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .res-sub-row span.val {
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--accent-soft);
+      padding: 3px 12px;
+      border-radius: 20px;
+      min-width: 75px;
+      text-align: center;
+    }
 
     .hidden { display: none !important; }
   </style>
-</head>
-<body>
-
-  <button type="button" class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
-
-  <!-- شاشة الدخول -->
-  <div id="loginScreen" class="login-wrap">
-    <div class="login-box">
-      <h2 id="lblSignInTitle">تسجيل الدخول</h2>
-      <form onsubmit="event.preventDefault(); login();">
-        <label id="lblEmail">البريد الإلكتروني</label>
-        <input type="email" id="emailInput" placeholder="email@example.com" required />
-        <label id="lblPassword">كلمة المرور</label>
-        <input type="password" id="passInput" placeholder="********" required />
-        <button type="submit" id="btnSignIn">الدخول</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- الشاشة الرئيسية -->
-  <div id="appScreen" class="app-wrap hidden">
-    <div class="tabs" id="mainTabs"></div>
-    <div class="card">
-      <div id="inputSection">
-        <div class="sub-tabs" id="subTabs"></div>
-        <div class="scale-grid" id="scalesContainer"></div>
-        <div class="sub-summary" id="subSummary"></div>
-      </div>
-
-      <div id="resultsSection" class="hidden">
-        <h3 id="resultsTitle" style="margin-top:0; color:#2e7d32;">شاشة النتائج</h3>
-        <div id="resultsTableWrap"></div>
-      </div>
-    </div>
-  </div>
-
-<script>
-  var lang = 'ar';
-  var selectedMenuIndex = 0; // 0..6 = menus, 7 = results
-  var selectedItem = 1;      // 1..5
-  var subMenuLevels = 5;
-  var data = {};
-
-  var menuItems = [
-    { key: 'business_model', ar: 'نموذج الأعمال', en: 'Business Model' },
-    { key: 'firm_economic_growth', ar: 'النمو الاقتصادي للمنشأة', en: 'Firm Economic Growth' },
-    { key: 'creating_social_value', ar: 'خلق القيمة الاجتماعية', en: 'Creating Social Value' },
-    { key: 'creating_environmental_value', ar: 'خلق القيمة البيئية', en: 'Creating Environmental Value' },
-    { key: 'governance_and_risk_management', ar: 'الحوكمة وإدارة المخاطر', en: 'Governance & Risk Management' },
-    { key: 'Business_ethics', ar: 'أخلاقيات الأعمال', en: 'Business Ethics' },
-    { key: 'seventh_menu', ar: 'المرونة الاستراتيجية', en: 'Strategic Flexibility' },
-    { key: 'results_screen', ar: 'شاشة النتائج', en: 'Results Screen' }
-  ];
-
-  var labels = {
-    ar: {
-      switchBtn: 'English',
-      signInTitle: 'تسجيل الدخول',
-      email: 'البريد الإلكتروني',
-      password: 'كلمة المرور',
-      signIn: 'الدخول',
-      item: 'عنصر',
-      scale: 'مقياس',
-      numerator: 'البسط',
-      denominator: 'المقام',
-      percentage: 'النسبة (الوزن)',
-      scaleTotal: 'قيمة المقياس',
-      subTotal: 'إجمالي العنصر الفرعي (مجموع المقاييس ÷ 5)',
-      mainMenu: 'المحور الرئيسي',
-      itemTotal: 'إجمالي العنصر',
-      menuTotal: 'إجمالي المحور (÷ 7)',
-      resultsTitle: 'شاشة النتائج الإجمالية'
-    },
-    en: {
-      switchBtn: 'العربية',
-      signInTitle: 'Sign In',
-      email: 'Email',
-      password: 'Password',
-      signIn: 'Sign In',
-      item: 'Item',
-      scale: 'Scale',
-      numerator: 'Numerator',
-      denominator: 'Denominator',
-      percentage: 'Percentage (Weight)',
-      scaleTotal: 'Scale Total',
-      subTotal: 'Sub-item Total (Sum ÷ 5)',
-      mainMenu: 'Main Menu',
-      itemTotal: 'Item Total',
-      menuTotal: 'Menu Total (÷ 7)',
-      resultsTitle: 'Overall Results Screen'
-    }
-  };
-
-  function login() {
-    document.getElementById('loginScreen').classList.add('hidden');
-    document.getElementById('appScreen').classList.remove('hidden');
-    renderAll();
-  }
-
-  function getFieldName(menuKey, itemIdx, scaleIdx, field) {
-    return menuKey + '.item_' + itemIdx + '.scale_' + scaleIdx + '_' + field;
-  }
-
-  function getVal(menuKey, itemIdx, scaleIdx, field, def) {
-    var k = getFieldName(menuKey, itemIdx, scaleIdx, field);
-    return data[k] !== undefined ? data[k] : def;
-  }
-
-  function setVal(menuKey, itemIdx, scaleIdx, field, val) {
-    var k = getFieldName(menuKey, itemIdx, scaleIdx, field);
-    var parsed = parseFloat(val);
-    data[k] = isNaN(parsed) ? 0 : parsed;
-    updateComputed();
-  }
-
-  function getTotalForScale(menuKey, itemIdx, scaleIdx) {
-    var num = getVal(menuKey, itemIdx, scaleIdx, 'numerator', 1);
-    var den = getVal(menuKey, itemIdx, scaleIdx, 'denominator', 1);
-    var pct = getVal(menuKey, itemIdx, scaleIdx, 'percentage', 0.33);
-    if (den === 0) return 0;
-    return (num / den) * pct;
-  }
-
-  function getTotalSubMenu(menuKey, itemIdx) {
-    var sum =
-      getTotalForScale(menuKey, itemIdx, 1) +
-      getTotalForScale(menuKey, itemIdx, 2) +
-      getTotalForScale(menuKey, itemIdx, 3);
-    return sum / subMenuLevels;
-  }
-
-  function getTotalMainMenu(menuKey) {
-    var result = 0;
-    for (var i = 1; i <= subMenuLevels; i++) {
-      result += parseFloat(getTotalSubMenu(menuKey, i).toFixed(3));
-    }
-    return result / (menuItems.length - 1);
-  }
-
-  function selectMain(idx) {
-    selectedMenuIndex = idx;
-    selectedItem = 1;
-    renderAll();
-  }
-
-  function selectSub(itemIdx) {
-    selectedItem = itemIdx;
-    renderAll();
-  }
-
-  function updateComputed() {
-    if (selectedMenuIndex === 7) return;
-    var menuKey = menuItems[selectedMenuIndex].key;
-    var d = labels[lang];
-    for (var s = 1; s <= 3; s++) {
-      var el = document.getElementById('scaleTotal_' + s);
-      if (el) el.textContent = d.scaleTotal + ': ' + getTotalForScale(menuKey, selectedItem, s).toFixed(2);
-    }
-    var subEl = document.getElementById('subSummary');
-    if (subEl) subEl.textContent = d.subTotal + ': ' + getTotalSubMenu(menuKey, selectedItem).toFixed(3);
-  }
-
-  function renderMainTabs() {
-    var wrap = document.getElementById('mainTabs');
-    wrap.innerHTML = '';
-    menuItems.forEach(function(m, idx) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'tab-btn' + (idx === 7 ? ' results-tab' : '') + (idx === selectedMenuIndex ? ' active' : '');
-      btn.textContent = m[lang];
-      btn.onclick = function() { selectMain(idx); };
-      wrap.appendChild(btn);
-    });
-  }
-
-  function renderSubTabsAndScales() {
-    var d = labels[lang];
-    var menuKey = menuItems[selectedMenuIndex].key;
-
-    var subWrap = document.getElementById('subTabs');
-    subWrap.innerHTML = '';
-    for (var i = 1; i <= subMenuLevels; i++) {
-      (function(itemNum) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'sub-btn' + (itemNum === selectedItem ? ' active' : '');
-        btn.textContent = d.item + ' ' + itemNum;
-        btn.onclick = function() { selectSub(itemNum); };
-        subWrap.appendChild(btn);
-      })(i);
-    }
-
-    var scalesWrap = document.getElementById('scalesContainer');
-    scalesWrap.innerHTML = '';
-    for (var s = 1; s <= 3; s++) {
-      var num = getVal(menuKey, selectedItem, s, 'numerator', 1);
-      var den = getVal(menuKey, selectedItem, s, 'denominator', 1);
-      var pct = getVal(menuKey, selectedItem, s, 'percentage', 0.33);
-
-      var box = document.createElement('div');
-      box.className = 'scale-box';
-      box.innerHTML =
-        '<h4>' + d.scale + ' ' + s + '</h4>' +
-        '<div class="field"><label>' + d.numerator + '</label>' +
-          '<input type="number" step="0.1" value="' + num + '" oninput="setVal(\'' + menuKey + '\',' + selectedItem + ',' + s + ',\'numerator\',this.value)" /></div>' +
-        '<div class="field"><label>' + d.denominator + '</label>' +
-          '<input type="number" step="0.1" value="' + den + '" oninput="setVal(\'' + menuKey + '\',' + selectedItem + ',' + s + ',\'denominator\',this.value)" /></div>' +
-        '<div class="field"><label>' + d.percentage + '</label>' +
-          '<input type="number" step="0.01" value="' + pct + '" oninput="setVal(\'' + menuKey + '\',' + selectedItem + ',' + s + ',\'percentage\',this.value)" /></div>' +
-        '<div class="scale-total" id="scaleTotal_' + s + '"></div>';
-      scalesWrap.appendChild(box);
-    }
-    updateComputed();
-  }
-
-  function renderResults() {
-    var d = labels[lang];
-    document.getElementById('resultsTitle').textContent = d.resultsTitle;
-    var html = '<table><thead><tr><th>' + d.mainMenu + '</th>';
-    for (var i = 1; i <= subMenuLevels; i++) {
-      html += '<th>' + d.item + ' ' + i + '</th>';
-    }
-    html += '<th>' + d.menuTotal + '</th></tr></thead><tbody>';
-
-    var grandTotal = 0;
-    for (var m = 0; m < 7; m++) {
-      var item = menuItems[m];
-      html += '<tr><td><strong>' + item[lang] + '</strong></td>';
-      for (var s = 1; s <= subMenuLevels; s++) {
-        html += '<td>' + getTotalSubMenu(item.key, s).toFixed(3) + '</td>';
-      }
-      var mTotal = getTotalMainMenu(item.key);
-      grandTotal += mTotal;
-      html += '<td style="font-weight:bold;color:#1565c0">' + mTotal.toFixed(3) + '</td></tr>';
-    }
-
-    html += '<tr class="total-row"><td colspan="6">' + (lang === 'ar' ? 'الإجمالي الكلي' : 'Grand Total') + '</td><td>' + grandTotal.toFixed(3) + '</td></tr>';
-    html += '</tbody></table>';
-    document.getElementById('resultsTableWrap').innerHTML = html;
-  }
-
-  function renderAll() {
-    var d = labels[lang];
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.getElementById('langBtn').textContent = d.switchBtn;
-    document.getElementById('lblSignInTitle').textContent = d.signInTitle;
-    document.getElementById('lblEmail').textContent = d.email;
-    document.getElementById('lblPassword').textContent = d.password;
-    document.getElementById('btnSignIn').textContent = d.signIn;
-
-    renderMainTabs();
-    if (selectedMenuIndex === 7) {
-      document.getElementById('inputSection').classList.add('hidden');
-      document.getElementById('resultsSection').classList.remove('hidden');
-      renderResults();
-    } else {
-      document.getElementById('inputSection').classList.remove('hidden');
-      document.getElementById('resultsSection').classList.add('hidden');
-      renderSubTabsAndScales();
-    }
-  }
-
-  function toggleLang() {
-    lang = lang === 'ar' ? 'en' : 'ar';
-    renderAll();
-  }
-
-  renderAll();
-</script>
-</body>
-</html>
