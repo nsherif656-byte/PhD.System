@@ -1,45 +1,456 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
-  <base href="/PhD.System/">
+  <meta charset="utf-8">
+  <title>PhD System - Sustainability & Strategic Flexibility</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+    body, html { margin: 0; padding: 0; min-height: 100%; background: #f0f4f8; color: #222; }
 
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+    .lang-btn {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 9999;
+      padding: 8px 18px;
+      background: #1976d2;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+    }
 
-  <!-- iOS meta tags & icons -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="sherif_nagy">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+    /* شاشة الدخول */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .login-box {
+      background: #fff;
+      padding: 35px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 380px;
+      max-width: 95%;
+    }
+    .login-box h2 { margin-top: 0; text-align: center; color: #1976d2; }
+    .login-box label { display: block; margin: 12px 0 5px; font-weight: bold; font-size: 14px; }
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .login-box button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #1976d2;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .login-box button:hover { background: #1565c0; }
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+    /* الشاشة الرئيسية */
+    .app-wrap {
+      max-width: 1200px;
+      margin: 60px auto 30px;
+      padding: 0 15px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+    .tab-btn {
+      padding: 10px 14px;
+      background: #222;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .tab-btn.active {
+      background: #1976d2;
+      color: #fff;
+    }
+    .tab-btn.results-tab.active {
+      background: #2e7d32;
+    }
 
-  <title>sherif_nagy</title>
-  <link rel="manifest" href="manifest.json">
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
 
-  <script>
-    // The value below is injected by flutter build, do not touch.
-    var serviceWorkerVersion = null;
-  </script>
-  <!-- This script adds the flutter initialization JS code -->
-  <script src="flutter.js" defer></script>
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 12px;
+    }
+    .sub-btn {
+      padding: 8px 14px;
+      background: #e3f2fd;
+      color: #1565c0;
+      border: 1px solid #bbdefb;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    .sub-btn.active {
+      background: #1565c0;
+      color: #fff;
+    }
+
+    .scale-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 15px;
+    }
+    .scale-box {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      background: #fafafa;
+    }
+    .scale-box h4 { margin: 0 0 12px; color: #1976d2; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
+    .field input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .scale-total {
+      margin-top: 10px;
+      padding: 8px;
+      background: #e8f5e9;
+      border-radius: 4px;
+      font-weight: bold;
+      color: #2e7d32;
+      text-align: center;
+    }
+
+    .sub-summary {
+      margin-top: 18px;
+      padding: 12px;
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      border-radius: 6px;
+      font-weight: bold;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+      font-size: 14px;
+    }
+    th { background: #1976d2; color: #fff; }
+    tr:nth-child(even) { background: #f9f9f9; }
+    .total-row { background: #e8f5e9 !important; font-weight: bold; font-size: 15px; color: #1b5e20; }
+
+    .hidden { display: none !important; }
+  </style>
 </head>
 <body>
-  <script>
-    window.addEventListener('load', function(ev) {
-      // Download main.dart.js
-      _flutter.loader.loadEntrypoint({
-        serviceWorker: {
-          serviceWorkerVersion: serviceWorkerVersion,
-        }
-      }).then(function(engineInitializer) {
-        return engineInitializer.initializeEngine();
-      }).then(function(appRunner) {
-        return appRunner.runApp();
-      });
+
+  <button type="button" class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
+
+  <!-- شاشة الدخول -->
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-box">
+      <h2 id="lblSignInTitle">تسجيل الدخول</h2>
+      <form onsubmit="event.preventDefault(); login();">
+        <label id="lblEmail">البريد الإلكتروني</label>
+        <input type="email" id="emailInput" placeholder="email@example.com" required />
+        <label id="lblPassword">كلمة المرور</label>
+        <input type="password" id="passInput" placeholder="********" required />
+        <button type="submit" id="btnSignIn">الدخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- الشاشة الرئيسية -->
+  <div id="appScreen" class="app-wrap hidden">
+    <div class="tabs" id="mainTabs"></div>
+    <div class="card">
+      <div id="inputSection">
+        <div class="sub-tabs" id="subTabs"></div>
+        <div class="scale-grid" id="scalesContainer"></div>
+        <div class="sub-summary" id="subSummary"></div>
+      </div>
+
+      <div id="resultsSection" class="hidden">
+        <h3 id="resultsTitle" style="margin-top:0; color:#2e7d32;">شاشة النتائج</h3>
+        <div id="resultsTableWrap"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  var lang = 'ar';
+  var selectedMenuIndex = 0; // 0..6 = menus, 7 = results
+  var selectedItem = 1;      // 1..5
+  var subMenuLevels = 5;
+  var data = {};
+
+  var menuItems = [
+    { key: 'business_model', ar: 'نموذج الأعمال', en: 'Business Model' },
+    { key: 'firm_economic_growth', ar: 'النمو الاقتصادي للمنشأة', en: 'Firm Economic Growth' },
+    { key: 'creating_social_value', ar: 'خلق القيمة الاجتماعية', en: 'Creating Social Value' },
+    { key: 'creating_environmental_value', ar: 'خلق القيمة البيئية', en: 'Creating Environmental Value' },
+    { key: 'governance_and_risk_management', ar: 'الحوكمة وإدارة المخاطر', en: 'Governance & Risk Management' },
+    { key: 'Business_ethics', ar: 'أخلاقيات الأعمال', en: 'Business Ethics' },
+    { key: 'seventh_menu', ar: 'المرونة الاستراتيجية', en: 'Strategic Flexibility' },
+    { key: 'results_screen', ar: 'شاشة النتائج', en: 'Results Screen' }
+  ];
+
+  var labels = {
+    ar: {
+      switchBtn: 'English',
+      signInTitle: 'تسجيل الدخول',
+      email: 'البريد الإلكتروني',
+      password: 'كلمة المرور',
+      signIn: 'الدخول',
+      item: 'عنصر',
+      scale: 'مقياس',
+      numerator: 'البسط',
+      denominator: 'المقام',
+      percentage: 'النسبة (الوزن)',
+      scaleTotal: 'قيمة المقياس',
+      subTotal: 'إجمالي العنصر الفرعي (مجموع المقاييس ÷ 5)',
+      mainMenu: 'المحور الرئيسي',
+      itemTotal: 'إجمالي العنصر',
+      menuTotal: 'إجمالي المحور (÷ 7)',
+      resultsTitle: 'شاشة النتائج الإجمالية'
+    },
+    en: {
+      switchBtn: 'العربية',
+      signInTitle: 'Sign In',
+      email: 'Email',
+      password: 'Password',
+      signIn: 'Sign In',
+      item: 'Item',
+      scale: 'Scale',
+      numerator: 'Numerator',
+      denominator: 'Denominator',
+      percentage: 'Percentage (Weight)',
+      scaleTotal: 'Scale Total',
+      subTotal: 'Sub-item Total (Sum ÷ 5)',
+      mainMenu: 'Main Menu',
+      itemTotal: 'Item Total',
+      menuTotal: 'Menu Total (÷ 7)',
+      resultsTitle: 'Overall Results Screen'
+    }
+  };
+
+  function login() {
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('appScreen').classList.remove('hidden');
+    renderAll();
+  }
+
+  function getFieldName(menuKey, itemIdx, scaleIdx, field) {
+    return menuKey + '.item_' + itemIdx + '.scale_' + scaleIdx + '_' + field;
+  }
+
+  function getVal(menuKey, itemIdx, scaleIdx, field, def) {
+    var k = getFieldName(menuKey, itemIdx, scaleIdx, field);
+    return data[k] !== undefined ? data[k] : def;
+  }
+
+  function setVal(menuKey, itemIdx, scaleIdx, field, val) {
+    var k = getFieldName(menuKey, itemIdx, scaleIdx, field);
+    var parsed = parseFloat(val);
+    data[k] = isNaN(parsed) ? 0 : parsed;
+    updateComputed();
+  }
+
+  function getTotalForScale(menuKey, itemIdx, scaleIdx) {
+    var num = getVal(menuKey, itemIdx, scaleIdx, 'numerator', 1);
+    var den = getVal(menuKey, itemIdx, scaleIdx, 'denominator', 1);
+    var pct = getVal(menuKey, itemIdx, scaleIdx, 'percentage', 0.33);
+    if (den === 0) return 0;
+    return (num / den) * pct;
+  }
+
+  function getTotalSubMenu(menuKey, itemIdx) {
+    var sum =
+      getTotalForScale(menuKey, itemIdx, 1) +
+      getTotalForScale(menuKey, itemIdx, 2) +
+      getTotalForScale(menuKey, itemIdx, 3);
+    return sum / subMenuLevels;
+  }
+
+  function getTotalMainMenu(menuKey) {
+    var result = 0;
+    for (var i = 1; i <= subMenuLevels; i++) {
+      result += parseFloat(getTotalSubMenu(menuKey, i).toFixed(3));
+    }
+    return result / (menuItems.length - 1);
+  }
+
+  function selectMain(idx) {
+    selectedMenuIndex = idx;
+    selectedItem = 1;
+    renderAll();
+  }
+
+  function selectSub(itemIdx) {
+    selectedItem = itemIdx;
+    renderAll();
+  }
+
+  function updateComputed() {
+    if (selectedMenuIndex === 7) return;
+    var menuKey = menuItems[selectedMenuIndex].key;
+    var d = labels[lang];
+    for (var s = 1; s <= 3; s++) {
+      var el = document.getElementById('scaleTotal_' + s);
+      if (el) el.textContent = d.scaleTotal + ': ' + getTotalForScale(menuKey, selectedItem, s).toFixed(2);
+    }
+    var subEl = document.getElementById('subSummary');
+    if (subEl) subEl.textContent = d.subTotal + ': ' + getTotalSubMenu(menuKey, selectedItem).toFixed(3);
+  }
+
+  function renderMainTabs() {
+    var wrap = document.getElementById('mainTabs');
+    wrap.innerHTML = '';
+    menuItems.forEach(function(m, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tab-btn' + (idx === 7 ? ' results-tab' : '') + (idx === selectedMenuIndex ? ' active' : '');
+      btn.textContent = m[lang];
+      btn.onclick = function() { selectMain(idx); };
+      wrap.appendChild(btn);
     });
-  </script>
+  }
+
+  function renderSubTabsAndScales() {
+    var d = labels[lang];
+    var menuKey = menuItems[selectedMenuIndex].key;
+
+    var subWrap = document.getElementById('subTabs');
+    subWrap.innerHTML = '';
+    for (var i = 1; i <= subMenuLevels; i++) {
+      (function(itemNum) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sub-btn' + (itemNum === selectedItem ? ' active' : '');
+        btn.textContent = d.item + ' ' + itemNum;
+        btn.onclick = function() { selectSub(itemNum); };
+        subWrap.appendChild(btn);
+      })(i);
+    }
+
+    var scalesWrap = document.getElementById('scalesContainer');
+    scalesWrap.innerHTML = '';
+    for (var s = 1; s <= 3; s++) {
+      var num = getVal(menuKey, selectedItem, s, 'numerator', 1);
+      var den = getVal(menuKey, selectedItem, s, 'denominator', 1);
+      var pct = getVal(menuKey, selectedItem, s, 'percentage', 0.33);
+
+      var box = document.createElement('div');
+      box.className = 'scale-box';
+      box.innerHTML =
+        '<h4>' + d.scale + ' ' + s + '</h4>' +
+        '<div class="field"><label>' + d.numerator + '</label>' +
+          '<input type="number" step="0.1" value="' + num + '" oninput="setVal(\'' + menuKey + '\',' + selectedItem + ',' + s + ',\'numerator\',this.value)" /></div>' +
+        '<div class="field"><label>' + d.denominator + '</label>' +
+          '<input type="number" step="0.1" value="' + den + '" oninput="setVal(\'' + menuKey + '\',' + selectedItem + ',' + s + ',\'denominator\',this.value)" /></div>' +
+        '<div class="field"><label>' + d.percentage + '</label>' +
+          '<input type="number" step="0.01" value="' + pct + '" oninput="setVal(\'' + menuKey + '\',' + selectedItem + ',' + s + ',\'percentage\',this.value)" /></div>' +
+        '<div class="scale-total" id="scaleTotal_' + s + '"></div>';
+      scalesWrap.appendChild(box);
+    }
+    updateComputed();
+  }
+
+  function renderResults() {
+    var d = labels[lang];
+    document.getElementById('resultsTitle').textContent = d.resultsTitle;
+    var html = '<table><thead><tr><th>' + d.mainMenu + '</th>';
+    for (var i = 1; i <= subMenuLevels; i++) {
+      html += '<th>' + d.item + ' ' + i + '</th>';
+    }
+    html += '<th>' + d.menuTotal + '</th></tr></thead><tbody>';
+
+    var grandTotal = 0;
+    for (var m = 0; m < 7; m++) {
+      var item = menuItems[m];
+      html += '<tr><td><strong>' + item[lang] + '</strong></td>';
+      for (var s = 1; s <= subMenuLevels; s++) {
+        html += '<td>' + getTotalSubMenu(item.key, s).toFixed(3) + '</td>';
+      }
+      var mTotal = getTotalMainMenu(item.key);
+      grandTotal += mTotal;
+      html += '<td style="font-weight:bold;color:#1565c0">' + mTotal.toFixed(3) + '</td></tr>';
+    }
+
+    html += '<tr class="total-row"><td colspan="6">' + (lang === 'ar' ? 'الإجمالي الكلي' : 'Grand Total') + '</td><td>' + grandTotal.toFixed(3) + '</td></tr>';
+    html += '</tbody></table>';
+    document.getElementById('resultsTableWrap').innerHTML = html;
+  }
+
+  function renderAll() {
+    var d = labels[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('langBtn').textContent = d.switchBtn;
+    document.getElementById('lblSignInTitle').textContent = d.signInTitle;
+    document.getElementById('lblEmail').textContent = d.email;
+    document.getElementById('lblPassword').textContent = d.password;
+    document.getElementById('btnSignIn').textContent = d.signIn;
+
+    renderMainTabs();
+    if (selectedMenuIndex === 7) {
+      document.getElementById('inputSection').classList.add('hidden');
+      document.getElementById('resultsSection').classList.remove('hidden');
+      renderResults();
+    } else {
+      document.getElementById('inputSection').classList.remove('hidden');
+      document.getElementById('resultsSection').classList.add('hidden');
+      renderSubTabsAndScales();
+    }
+  }
+
+  function toggleLang() {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    renderAll();
+  }
+
+  renderAll();
+</script>
 </body>
 </html>
