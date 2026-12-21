@@ -1,4 +1,10 @@
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>PhD System - Sustainability & Strategic Flexibility</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -350,3 +356,1363 @@
 
     .hidden { display: none !important; }
   </style>
+</head>
+<body>
+
+  <!-- شاشة الدخول -->
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-box">
+      <h2 id="lblSignInTitle">تسجيل الدخول</h2>
+      <form onsubmit="event.preventDefault(); login();">
+        <label id="lblEmail">البريد الإلكتروني</label>
+        <input type="email" id="emailInput" placeholder="email@example.com" required />
+        <label id="lblPassword">كلمة المرور</label>
+        <input type="password" id="passInput" placeholder="********" required />
+        <button type="submit" id="btnSignIn">الدخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- التطبيق الرئيسي -->
+  <div id="appScreen" class="hidden">
+    <div class="app-bar">
+      <button type="button" class="lang-btn" id="langBtn" onclick="toggleLang()">🌐 English</button>
+      <div class="app-bar-title" id="appBarTitle">الإشتمال</div>
+      <div style="width:90px"></div>
+    </div>
+
+    <div class="menu-bar" id="menuBar"></div>
+
+    <div class="main-container">
+      <div id="formContainer"></div>
+      <div id="resultsContainer" class="hidden"></div>
+    </div>
+  </div>
+
+<script>
+  var lang = 'ar';
+  var selectedMenuKey = 'business_model';
+  var selectedItem = 1;
+  var subMenuLevels = 5;
+  var data = {};
+
+  var menuOrder = [
+    'business_model',
+    'firm_economic_growth',
+    'creating_social_value',
+    'creating_environmental_value',
+    'governance_and_risk_management',
+    'Business_ethics',
+    'seventh_menu',
+    'results_screen'
+  ];
+
+  var translations = {
+    en: {
+      "choices": "Choices",
+      "arabic": "عربي",
+      "english": "English",
+      "total": "Total",
+      "signInTitle": "Sign In",
+      "email": "Email",
+      "password": "Password",
+      "signIn": "Sign In",
+      "results_screen": "Results screen",
+      "business_model": {
+        "title": "Business Model And Strategic Direction",
+        "item_1": {
+          "title": "Inclusion",
+          "scale_1": "Percentage of including sustainability dimensions within the organization's vision",
+          "scale_2": "Percentage of including sustainability dimensions within the organization's mission",
+          "scale_3": "Percentage of including sustainability goals within the organization's goals",
+          "scale_1_numerator": "Sustainability word count",
+          "scale_1_denominator": "Total vision word count",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Sustainability word count",
+          "scale_2_denominator": "total message word count",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Number of sustainability goals",
+          "scale_3_denominator": "total number of strategic enterprise goals",
+          "scale_3_percentage": "Measures"
+        },
+        "item_2": {
+          "title": "Completniss",
+          "scale_1": "Completion of the plan in all dimensions of sustainability",
+          "scale_2": "Inclusion of the objectives of the various parties",
+          "scale_3": "Compatibility of the objectives of the various parties",
+          "scale_1_numerator": "Number of dimensions of targeted sustainability",
+          "scale_1_denominator": "total dimensions",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Number of stakeholder objectives",
+          "scale_2_denominator": "total objectives",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Number of conflict goals resolved",
+          "scale_3_denominator": "total",
+          "scale_3_percentage": "Measures"
+        },
+        "item_3": {
+          "title": "Clearness",
+          "scale_1": "Clarity of the dimensions of sustainability within the vision and mission of the firm",
+          "scale_2": "Clarity of the dimensions of sustainability within the organization's policies and standards",
+          "scale_3": "Percentage of including sustainability goals within the establishment’s work programs",
+          "scale_1_numerator": "Number of employees who understand",
+          "scale_1_denominator": "total number of employees",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Number of Sustainability Items",
+          "scale_2_denominator": "Total Standard Items",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Total Sustainability",
+          "scale_3_denominator": "Total Programs",
+          "scale_3_percentage": "Measures"
+        },
+        "item_4": {
+          "title": "participation and Initiative",
+          "scale_1": "Percentage of employee representation in planning committees",
+          "scale_2": "Percentage of applicable sustainability suggestions",
+          "scale_3": "Percentage of stakeholder suggestions",
+          "scale_1_numerator": "Percentage of participating employees",
+          "scale_1_denominator": "total committee members",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Number of Suggestions Implemented",
+          "scale_2_denominator": "Total Suggestions",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Number of Stakeholder Party Suggestions",
+          "scale_3_denominator": "Total Number of Suggestions",
+          "scale_3_percentage": "Measures"
+        },
+        "item_5": {
+          "title": "Incentives",
+          "scale_1": "Linking performance indicators to sustainability dimensions",
+          "scale_2": "Number of training program on sustainability performance",
+          "scale_3": "Incentives to encourage participation in public initiatives",
+          "scale_1_numerator": "Sustainability related employee performance metrics",
+          "scale_1_denominator": "all metrics",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Number of Sustainability Programs",
+          "scale_2_denominator": "Total Number of Programs",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Amount of Sustainability Incentives",
+          "scale_3_denominator": "Total Incentives",
+          "scale_3_percentage": "Measures"
+        }
+      },
+      "firm_economic_growth": {
+        "title": "Firm Economic Growth",
+        "item_1": {
+          "title": "Diffusion Growth",
+          "scale_1": "Market Share",
+          "scale_2": "Sales Growth",
+          "scale_3": "Customer Growth",
+          "scale_1_numerator": "Company's market share",
+          "scale_1_denominator": "total sector",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "(Current year's sales - Previous year's sales)",
+          "scale_2_denominator": "Previous year's sales",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "(Current year customer values - previous year customer values)",
+          "scale_3_denominator": "Previous year customer values",
+          "scale_3_percentage": "Measures"
+        },
+        "item_2": {
+          "title": "Return On Assets",
+          "scale_1": "Rate Of Return On Assets",
+          "scale_2": "Rate Of Return On Investment",
+          "scale_3": "Rate Of Return On Equity",
+          "scale_1_numerator": "net income",
+          "scale_1_denominator": "total assets",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Net Income",
+          "scale_2_denominator": "Capital Invested",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "net income",
+          "scale_3_denominator": "equity",
+          "scale_3_percentage": "Measures"
+        },
+        "item_3": {
+          "title": "Retained Earnings And Reserves",
+          "scale_1": "Retained Earnings To Net Earnings Ratio",
+          "scale_2": "Ratio Of Reserves To Net Profit",
+          "scale_3": "Dividend To Net Profit Ratio",
+          "scale_1_numerator": "Retained Earnings",
+          "scale_1_denominator": "Net Profits",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Reserves",
+          "scale_2_denominator": "Net Profit",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Dividends",
+          "scale_3_denominator": "Net Profits",
+          "scale_3_percentage": "Measures"
+        },
+        "item_4": {
+          "title": "Liquidity Level",
+          "scale_1": "Quick Ratio",
+          "scale_2": "Ratio Of Cash To Total Current Assets",
+          "scale_3": "Trade Rate",
+          "scale_1_numerator": "Current Assets - Inventory",
+          "scale_1_denominator": "Current Liabilities",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Cash and cash equivalents",
+          "scale_2_denominator": "total current liabilities",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Current Assets",
+          "scale_3_denominator": "Current Liabilities",
+          "scale_3_percentage": "Measures"
+        },
+        "item_5": {
+          "title": "Debt Ratios",
+          "scale_1": "The Ability To Pay Off Debts",
+          "scale_2": "Debt Financing",
+          "scale_3": "Ownership Structure Ratios",
+          "scale_1_numerator": "Current Assets",
+          "scale_1_denominator": "Current Liabilities",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Total Liabilities",
+          "scale_2_denominator": "Total Assets",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Total Liabilities",
+          "scale_3_denominator": "Total Equity",
+          "scale_3_percentage": "Measures"
+        }
+      },
+      "creating_social_value": {
+        "title": "Creating Social Value",
+        "item_1": {
+          "title": "work's relationships",
+          "scale_1": "biodiversity conservation initiatives",
+          "scale_2": "water saving initiatives",
+          "scale_3": "Contribute to global and local initiatives",
+          "scale_1_numerator": "Number of standards applied current year",
+          "scale_1_denominator": "previous year",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Number of responsibility activities current year",
+          "scale_2_denominator": "previous year",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "The number of times representatives attend the meetings of the current",
+          "scale_3_denominator": "previous year",
+          "scale_3_percentage": "Measures"
+        },
+        "item_2": {
+          "title": "Diversity",
+          "scale_1": "Commitment to the carbon credit program",
+          "scale_2": "Compliance with ISO requirements",
+          "scale_3": "Compliance with wastewater reuse standards",
+          "scale_1_numerator": "Female employees",
+          "scale_1_denominator": "total employees",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Employees of determination",
+          "scale_2_denominator": "total employees",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Subscriptions to unions and clubs for the current",
+          "scale_3_denominator": "previous year",
+          "scale_3_percentage": "Measures"
+        },
+        "item_3": {
+          "title": "Impact management Operations on the community",
+          "scale_1": "Energy savings due to improvements",
+          "scale_2": "Renewable energy use rate",
+          "scale_3": "Hazardous waste disposal management",
+          "scale_1_numerator": "The cost of defective units this year",
+          "scale_1_denominator": "previous year",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Costs of awareness campaigns this year",
+          "scale_2_denominator": "previous year",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Number of contract clauses for exchange or refund",
+          "scale_3_denominator": "total clauses",
+          "scale_3_percentage": "Measures"
+        },
+        "item_4": {
+          "title": "Career Development",
+          "scale_1": "Energy policies and programs",
+          "scale_2": "Resource Conservation Policies and Programs",
+          "scale_3": "Water Conservation Policies and Programs",
+          "scale_1_numerator": "(Rewards of the current year - previous year)",
+          "scale_1_denominator": "previous year",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Employees’ share of profits for the current year",
+          "scale_2_denominator": "previous year",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Amount of end of service gratuity",
+          "scale_3_denominator": "employee salary 5 years",
+          "scale_3_percentage": "Measures"
+        },
+        "item_5": {
+          "title": "Community Development Initiatives",
+          "scale_1": "Reducing greenhouse gas emissions",
+          "scale_2": "Reducing emissions of ozone depleting substances",
+          "scale_3": "Reducing emissions of oxides (nitrogen-sulfur)",
+          "scale_1_numerator": "Participation costs for the current year",
+          "scale_1_denominator": "costs for the last year",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Participation costs for the current year",
+          "scale_2_denominator": "costs for the last year",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Participation costs for the current year",
+          "scale_3_denominator": "costs for the last year",
+          "scale_3_percentage": "Measures"
+        }
+      },
+      "creating_environmental_value": {
+        "title": "Creating Environmental Value",
+        "item_1": {
+          "title": "environmental initiatives",
+          "scale_1": "biodiversity conservation initiatives",
+          "scale_2": "water saving initiatives",
+          "scale_3": "Contribute to global and local initiatives",
+          "scale_1_numerator": "Percentages of green areas at the end of the period",
+          "scale_1_denominator": "percentages at the end of the period",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Water used this year - previous year",
+          "scale_2_denominator": "previous year",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Contribution costs for current",
+          "scale_3_denominator": "previous year initiatives",
+          "scale_3_percentage": "Measures"
+        },
+        "item_2": {
+          "title": "Standards Compliance",
+          "scale_1": "Commitment to the carbon credit program",
+          "scale_2": "Compliance with ISO requirements",
+          "scale_3": "Compliance with wastewater reuse standards",
+          "scale_1_numerator": "Adherence to the current",
+          "scale_1_denominator": "previous year program",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Costs for implementing ISO requirements current year",
+          "scale_2_denominator": "previous year",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Water treatment costs current year",
+          "scale_3_denominator": "previous year",
+          "scale_3_percentage": "Measures"
+        },
+        "item_3": {
+          "title": "Environmental Risk Management",
+          "scale_1": "Energy savings due to improvements",
+          "scale_2": "Renewable energy use rate",
+          "scale_3": "Hazardous waste disposal management",
+          "scale_1_numerator": "Consumption rates at the end of the period - the beginning of the period",
+          "scale_1_denominator": "the beginning of the period",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Ratio of renewable energy use",
+          "scale_2_denominator": "total energy",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Waste transportation and disposal costs for the current",
+          "scale_3_denominator": "previous year",
+          "scale_3_percentage": "Measures"
+        },
+        "item_4": {
+          "title": "Policies and Programs",
+          "scale_1": "Energy policies and programs",
+          "scale_2": "Resource Conservation Policies and Programs",
+          "scale_3": "Water Conservation Policies and Programs",
+          "scale_1_numerator": "Number of energy targets",
+          "scale_1_denominator": "total environmental targets",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Number of conservation goals",
+          "scale_2_denominator": "total environmental goals",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Number of water-related targets",
+          "scale_3_denominator": "total environmental targets",
+          "scale_3_percentage": "Measures"
+        },
+        "item_5": {
+          "title": "emissions",
+          "scale_1": "Reducing greenhouse gas emissions",
+          "scale_2": "Reducing emissions of ozone depleting substances",
+          "scale_3": "Reducing emissions of oxides (nitrogen-sulfur)",
+          "scale_1_numerator": "The amount of greenhouse gases at the end of the period",
+          "scale_1_denominator": "the beginning of the period",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "The amount of depleted materials for the permits at the end of the period",
+          "scale_2_denominator": "beginning of the period",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Amount of oxide emissions at the end of the period",
+          "scale_3_denominator": "beginning of the period",
+          "scale_3_percentage": "Measures"
+        }
+      },
+      "governance_and_risk_management": {
+        "title": "Governance and risk management",
+        "item_1": {
+          "title": "Shareholders' equit",
+          "scale_1": "Earnings per share",
+          "scale_2": "stock price growth",
+          "scale_3": "Minority voting rights",
+          "scale_1_numerator": "Earnings per share for the current year",
+          "scale_1_denominator": "previous year",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "(Share price at the end of the year - the beginning of the year)",
+          "scale_2_denominator": "the beginning of the year",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Minority Voting Percentages",
+          "scale_3_denominator": "Total Voting Rights",
+          "scale_3_percentage": "Measures"
+        },
+        "item_2": {
+          "title": "Preparing financial and sustainability reports",
+          "scale_1": "Compliance with accounting policies and standards",
+          "scale_2": "Auditor's fees",
+          "scale_3": "Processing of interim financial reports",
+          "scale_1_numerator": "Number of auditor's notes on current",
+          "scale_1_denominator": "previous year reports",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Auditor's fees for the current year - previous year",
+          "scale_2_denominator": "previous year",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Number of notes in the quarterly financial reports",
+          "scale_3_denominator": "Number of notes in the annual reports",
+          "scale_3_percentage": "Measures"
+        },
+        "item_3": {
+          "title": "Transparency and disclosure",
+          "scale_1": "Disclosure of the growth in the size of subsidiaries and branches",
+          "scale_2": "Disclosure of future financial information",
+          "scale_3": "Disclosure of related parties",
+          "scale_1_numerator": "Total assets in branches",
+          "scale_1_denominator": "total assets of the enterprise as a whole",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "The expected rate of return on capital invested in future projects",
+          "scale_2_denominator": "",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Purchases from related parties",
+          "scale_3_denominator": "total purchases",
+          "scale_3_percentage": "Measures"
+        },
+        "item_4": {
+          "title": "Board accountability",
+          "scale_1": "Availability of independence",
+          "scale_2": "Availability of competency and specialization feature",
+          "scale_3": "Board of Directors remuneration growth",
+          "scale_1_numerator": "Number of independent board members",
+          "scale_1_denominator": "total members",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Number of members Accounting experience",
+          "scale_2_denominator": "Total members",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "(Remunerations of the current General Council - previous year)",
+          "scale_3_denominator": "previous year",
+          "scale_3_percentage": "Measures"
+        },
+        "item_5": {
+          "title": "Strategic risk management",
+          "scale_1": "Spent on data analysis and market forecasting",
+          "scale_2": "Preventive maintenance and increased safety",
+          "scale_3": "Training to protect against risks",
+          "scale_1_numerator": "Market study costs",
+          "scale_1_denominator": "total selling costs",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Asset and warehouse protection costs",
+          "scale_2_denominator": "total maintenance costs",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Risk training costs",
+          "scale_3_denominator": "total training costs",
+          "scale_3_percentage": "Measures"
+        }
+      },
+      "Business_ethics": {
+        "title": "Business ethics",
+        "item_1": {
+          "title": "Selection of competencies",
+          "scale_1": "Clarity of selection regulations",
+          "scale_2": "equal opportunity",
+          "scale_3": "Designation percentage of polarization",
+          "scale_1_numerator": "The rate of activation of the regulation items when selecting competencies",
+          "scale_1_denominator": "",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "The number of selection competitions for the current year",
+          "scale_2_denominator": "previous year's competitions",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Number of selected",
+          "scale_3_denominator": "total polarization",
+          "scale_3_percentage": "Measures"
+        },
+        "item_2": {
+          "title": "Achieving justice",
+          "scale_1": "competency promotion criteria",
+          "scale_2": "performance appraisal regulations",
+          "scale_3": "Fair rewards and incentives",
+          "scale_1_numerator": "The rate of activation of the regulation items to upgrade competencies",
+          "scale_1_denominator": "",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "The number of activated performance appraisal items",
+          "scale_2_denominator": "the total number of items",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "(Rewards for the current/previous year)",
+          "scale_3_denominator": "(Evaluation for the current/previous year)",
+          "scale_3_percentage": "Measures"
+        },
+        "item_3": {
+          "title": "Ethics and professional conduct",
+          "scale_1": "The content of the Code of Conduct and Professional Ethics",
+          "scale_2": "Code of Ethical Honor",
+          "scale_3": "stimulate cooperation",
+          "scale_1_numerator": "Number of active items",
+          "scale_1_denominator": "total blog items",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Number of active charter clauses",
+          "scale_2_denominator": "total charter clauses",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Training costs on cooperation and team management",
+          "scale_3_denominator": "total training costs",
+          "scale_3_percentage": "Measures"
+        },
+        "item_4": {
+          "title": "Self-censorship",
+          "scale_1": "rationalization",
+          "scale_2": "stimulating fidelity",
+          "scale_3": "Improve awareness",
+          "scale_1_numerator": "Savings in resources this year",
+          "scale_1_denominator": "savings in resources last year",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Spent on employee encouragement",
+          "scale_2_denominator": "total annual awards",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Spending on moral education",
+          "scale_3_denominator": "total educational expenditure",
+          "scale_3_percentage": "Measures"
+        },
+        "item_5": {
+          "title": "Preserving privacy",
+          "scale_1": "Customer confidentiality policies",
+          "scale_2": "Motivate employees to keep industry secrets",
+          "scale_3": "Enable private passwords",
+          "scale_1_numerator": "Number of security issues resolved",
+          "scale_1_denominator": "Total number of issues",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Information security costs",
+          "scale_2_denominator": "total manufacturing costs",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Number of passwords",
+          "scale_3_denominator": "Total number of IT staff",
+          "scale_3_percentage": "Measures"
+        }
+      },
+      "seventh_menu": {
+        "title": "Human rights and quality of life",
+        "item_1": {
+          "title": "Healthcare",
+          "scale_1": "level of health",
+          "scale_2": "individual's susceptibility to treatment",
+          "scale_3": "level of treatment services",
+          "scale_1_numerator": "The number of times the employee's health was checked",
+          "scale_1_denominator": "the number of times in the previous year",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "The number of times the employee responded",
+          "scale_2_denominator": "to the health insurance check",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "The costs of the establishment's contribution to the treatment of employees",
+          "scale_3_denominator": "administrative costs",
+          "scale_3_percentage": "Measures"
+        },
+        "item_2": {
+          "title": "Participation in public life",
+          "scale_1": "Enabling political participation",
+          "scale_2": "Positive spirit support",
+          "scale_3": "Participation in social and sports clubs",
+          "scale_1_numerator": "Number of times allowed to go to polls",
+          "scale_1_denominator": "total polls",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Expenses to stimulate initiatives",
+          "scale_2_denominator": "administrative costs",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Club membership costs",
+          "scale_3_denominator": "administrative costs",
+          "scale_3_percentage": "Measures"
+        },
+        "item_3": {
+          "title": "Addressing corruption",
+          "scale_1": "Transparency and openness",
+          "scale_2": "Spreading smart technology",
+          "scale_3": "Activating the culture of rejecting corruption",
+          "scale_1_numerator": "Percentage of information available",
+          "scale_1_denominator": "total information required to be known",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "The number of smart cameras",
+          "scale_2_denominator": "the number of cameras",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Spending on education and awareness seminars",
+          "scale_3_denominator": "administrative costs",
+          "scale_3_percentage": "Measures"
+        },
+        "item_4": {
+          "title": "Physical and moral working conditions",
+          "scale_1": "Create a working environment",
+          "scale_2": "Improve leadership styles",
+          "scale_3": "Developing supervision systems",
+          "scale_1_numerator": "Festive and social costs",
+          "scale_1_denominator": "administrative costs",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "Management training and development costs",
+          "scale_2_denominator": "training costs",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Communication development costs",
+          "scale_3_denominator": "administrative costs",
+          "scale_3_percentage": "Measures"
+        },
+        "item_5": {
+          "title": "Balance between personal and professional life",
+          "scale_1": "Job security",
+          "scale_2": "General satisfaction with life",
+          "scale_3": "Social relations",
+          "scale_1_numerator": "The number of employees who left work in the current",
+          "scale_1_denominator": "previous year",
+          "scale_1_percentage": "Measures",
+          "scale_2_numerator": "The number of employee complaints in the current year",
+          "scale_2_denominator": "previous year",
+          "scale_2_percentage": "Measures",
+          "scale_3_numerator": "Number of problems among employees current year",
+          "scale_3_denominator": "previous year",
+          "scale_3_percentage": "Measures"
+        }
+      }
+    },
+    ar: {
+      "choices": "الخيارات",
+      "arabic": "عربي",
+      "english": "English",
+      "total": "الإجمالي",
+      "signInTitle": "تسجيل الدخول",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "signIn": "الدخول",
+      "results_screen": "شاشة النتائج",
+      "business_model": {
+        "title": "نموذج الأعمال والتوجه الإستراتيجي",
+        "item_1": {
+          "title": "الإشتمال",
+          "scale_1": "النسبة المئوية لتضمين أبعاد الإستدامة ضمن رؤية المُنشأة",
+          "scale_2": "النسبة المئوية لتضمين أبعاد الإستدامة ضمن رسالة المُنشأة",
+          "scale_3": "النسبة المئوية لتضمين أهداف الإستدامة ضمن أهداف المُنشأة",
+          "scale_1_numerator": "عدد كلمات الإستدامة",
+          "scale_1_denominator": "إجمالي عدد كلمات الرؤية",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "عدد كلمات الإستدامة",
+          "scale_2_denominator": "إجمالي عدد كلمات الرسالة",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "عدد أهداف الإستدامة",
+          "scale_3_denominator": "إجمالي عدد أهداف المنشأة الإستراتيجية",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_2": {
+          "title": "الإكتمال",
+          "scale_1": "إكتمال الخطة بجميع أبعاد الإستدامة",
+          "scale_2": "الإشتمال علي أهداف مختلف الأطراف",
+          "scale_3": "توافق أهداف مختلف الأطراف",
+          "scale_1_numerator": "عدد أبعاد الإستدامة المستهدفة",
+          "scale_1_denominator": "إجمالي الأبعاد",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "عدد أهداف الأطراف أصحاب المصالح",
+          "scale_2_denominator": "إجمالي الأهداف",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "عدد مرات تعارض الأهداف التي تم حلها",
+          "scale_3_denominator": "الإجمالي",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_3": {
+          "title": "الوضوح",
+          "scale_1": "وضوح أبعاد الإستدامة ضمن رؤية ورسالة المُنشأة",
+          "scale_2": "وضوح أبعاد الإستدامة ضمن سياسات ومعايير المُنشأة",
+          "scale_3": "نسبة تضمين أهداف الإستدامة ضمن برامج عمل المُنشأة",
+          "scale_1_numerator": "عدد الموظفين المدركين لها",
+          "scale_1_denominator": "إجمالي عدد الموظفين",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "عدد بنود الإستدامة",
+          "scale_2_denominator": "إجمالي بنود المعايير",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "إجمالي البرامج التي تراعي الإستدامة",
+          "scale_3_denominator": "إجمالي البرامج",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_4": {
+          "title": "المبادرة والمشاركة",
+          "scale_1": "نسبة تمثيل الموظفين في لجان التخطيط",
+          "scale_2": "نسبة اقتراحات الاستدامة المعمول بها من الإقتراحات",
+          "scale_3": "نسبة اقتراحات الأطراف أصحاب المصالح",
+          "scale_1_numerator": "نسبة الموظفين المشاركين",
+          "scale_1_denominator": "إجمالي أعضاء اللجان",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "عدد الاقتراحات المنفذة",
+          "scale_2_denominator": "إجمالي الاقتراحات",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "عدد اقتراحات الأطراف أصحاب المصالح",
+          "scale_3_denominator": "إجمالي عدد الاقتراحات",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_5": {
+          "title": "الحوافز التشجيعية",
+          "scale_1": "ربط مؤشرات الأداء بأبعاد الإستدامة",
+          "scale_2": "عدد البرنامج التدريبية علي أداء الإستدامة",
+          "scale_3": "حوفز التشجيع علي المشاركة في المبادرات العامة",
+          "scale_1_numerator": "مقاييس أداء الموظفين المرتبطة بالإستدامة",
+          "scale_1_denominator": "كل المقاييس",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "عدد برامج الإستدامة",
+          "scale_2_denominator": "إجمالي عدد البرامج",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "مقدار حوافز الإستدامة",
+          "scale_3_denominator": "إجمالي الحوافز",
+          "scale_3_percentage": "الأهمية النسبية"
+        }
+      },
+      "firm_economic_growth": {
+        "title": "النمو الإقتصادي للمنشأه",
+        "item_1": {
+          "title": "نمو الإنتشار",
+          "scale_1": "الحصة السوقية",
+          "scale_2": "نمو المبيعات",
+          "scale_3": "نمو العملاء",
+          "scale_1_numerator": "نصيب الشركة من السوق",
+          "scale_1_denominator": "إجمالي القطاع",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "(مبيعات العام الحالي- مبيعات العام السابق)",
+          "scale_2_denominator": "مبيعات العام السابق",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "(أرصدة العملاء العام الحالي – أرصدة العملاء العام السابق)",
+          "scale_3_denominator": "أرصدة العملاء العام السابق",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_2": {
+          "title": "مؤشرات الربحية",
+          "scale_1": "معدل العائد علي الأصول",
+          "scale_2": "معدل العائد علي الإستثمار",
+          "scale_3": "معدل العائد علي حق الملكية",
+          "scale_1_numerator": "صافي الدخل",
+          "scale_1_denominator": "إجمالي الأصول",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "صافي الدخل",
+          "scale_2_denominator": "رأس المال المستثمر",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "صافي الدخل",
+          "scale_3_denominator": "حق الملكية",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_3": {
+          "title": "الأرباح المحتجزة والإحتياطيات",
+          "scale_1": "نسبة الأرباح المحتجزة إلي صافي الأرباح",
+          "scale_2": "نسبة الإحتياطيات إلي صافي الأرباح",
+          "scale_3": "نسبة التوزيعات إلي صافي الأرباح",
+          "scale_1_numerator": "الأرباح المحتجزة",
+          "scale_1_denominator": "صافي الأرباح",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "الإحتياطيات",
+          "scale_2_denominator": "صافي الأرباح",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "التوزيعات",
+          "scale_3_denominator": "صافي الأرباح",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_4": {
+          "title": "مستوي السيولة",
+          "scale_1": "نسبة التداول",
+          "scale_2": "نسبة السيولة السريعة",
+          "scale_3": "نسبة النقدية إلي إجمالي الأصول المتداولة",
+          "scale_1_numerator": "الأصول المتداولة",
+          "scale_1_denominator": "الإلتزامات المتداولة",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "الأصول المتداولة - المخزون",
+          "scale_2_denominator": "الإلتزامات المتداولة",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "النقدية وما في حكمها",
+          "scale_3_denominator": "إجمالي الإلتزامات المتداولة",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_5": {
+          "title": "نسب المديونية",
+          "scale_1": "القدرة علي الوفاء بالديون",
+          "scale_2": "التمويل بالدين",
+          "scale_3": "نسب هيكل الملكية",
+          "scale_1_numerator": "صافي الربح قبل الفوائد والضرائب",
+          "scale_1_denominator": "إجمالي الفوائد المدينة",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "إجمالي الإلتزامات",
+          "scale_2_denominator": "إجمالي الأصول",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "إجمالي الإلتزامات",
+          "scale_3_denominator": "إجمالي حقوق الملكية",
+          "scale_3_percentage": "الأهمية النسبية"
+        }
+      },
+      "creating_social_value": {
+        "title": "تقديم القيمة للمجتمع",
+        "item_1": {
+          "title": "علاقات العمل",
+          "scale_1": "اتفاقيات المسئولية الاجتماعية العالمية",
+          "scale_2": "الالتزام المعلن بالاعتراف بمعايير المسئولية الاجتماعية",
+          "scale_3": "التعاون مع باقي الأطراف أصحاب المصالح",
+          "scale_1_numerator": "عدد المعايير المفعلة العام الحالي",
+          "scale_1_denominator": "العام السابق",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "عدد أنشطة المسئولية العام الحالي",
+          "scale_2_denominator": "العام السابق",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "مرات حضور ممثلين لإجتماعات العام الحالي",
+          "scale_3_denominator": "السابق",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_2": {
+          "title": "التنوع",
+          "scale_1": "توظيف متوازن للمرأة",
+          "scale_2": "توظيف متوازن لذوي الهمم",
+          "scale_3": "العلاقات مع النقابات العامة",
+          "scale_1_numerator": "الموظفين الإناث",
+          "scale_1_denominator": "إجمالي الموظفين",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "الموظفين ذوي الهمم",
+          "scale_2_denominator": "إجمالي الموظفين",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "الإشتراكات في النقابات والأندية العام الحالي",
+          "scale_3_denominator": "السابق",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_3": {
+          "title": "إدارة أثر العمليات علي المجتمع",
+          "scale_1": "الإلتزام بجودة المنتج ISO 9000 Six Sigma",
+          "scale_2": "النفقات السنوية على مبادرات توعية العملاء",
+          "scale_3": "سياسات وإجراءات بشأن سحب المنتج",
+          "scale_1_numerator": "تكلفة الوحدات المعيبة العام الحالي",
+          "scale_1_denominator": "العام السابق",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "تكاليف حملات التوعية العام الحالي",
+          "scale_2_denominator": "العام السابق",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "عدد الشكاوي العام الحالي",
+          "scale_3_denominator": "العام السابق",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_4": {
+          "title": "التطوير الوظيفي",
+          "scale_1": "سياسات متوازنة للمكافآت",
+          "scale_2": "المشاركة في الأرباح (خيارات الأسهم)",
+          "scale_3": "السياسات المتعلقة بإنهاء خدمة الموظفين",
+          "scale_1_numerator": "(مكافآت العام الحالي- العام السابق)",
+          "scale_1_denominator": "العام السابق",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "عدد الترقيات العام الحالي",
+          "scale_2_denominator": "العام السابق",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "مقدار مكافأة نهاية الخدمة",
+          "scale_3_denominator": "راتب الموظف 5 سنوات",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_5": {
+          "title": "مبادرات تنمية المجتمع",
+          "scale_1": "المشاركة في المبادرات الصحية",
+          "scale_2": "المشاركة في المبادرات التعليمية",
+          "scale_3": "المشاركة في المبادرات الخيرية",
+          "scale_1_numerator": "تكاليف المشاركة بالتنمية التعليمية العام الحالي",
+          "scale_1_denominator": "تكاليف العام الماضي",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "تكاليف المشاركة بالتنمية الصحية العام الحالي",
+          "scale_2_denominator": "تكاليف العام الماضي",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "تكاليف المشاركة بتنمية المرافق العامة العام الحالي",
+          "scale_3_denominator": "تكاليف العام الماضي",
+          "scale_3_percentage": "الأهمية النسبية"
+        }
+      },
+      "creating_environmental_value": {
+        "title": "تقديم القيمة للبيئة",
+        "item_1": {
+          "title": "المبادرات البيئية",
+          "scale_1": "مبادرات الحفاظ علي التنوع البيولوجي",
+          "scale_2": "مبادرات توفير المياه",
+          "scale_3": "المساهمة في المبادرات العالمية والمحلية",
+          "scale_1_numerator": "نسب المساحات الخضراء أخر الفترة",
+          "scale_1_denominator": "النسب أخر الفترة",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "المياه المستخدمة هذا العام – العام السابق",
+          "scale_2_denominator": "العام السابق",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "تكاليف المساهمة في المبادرات العام الحالي",
+          "scale_3_denominator": "السابق",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_2": {
+          "title": "الإلتزام بالمعايير",
+          "scale_1": "الإلتزام ببرنامج إئتمان الكربون",
+          "scale_2": "الإلتزام بمتطلبات ISO",
+          "scale_3": "الإلتزام بمعايير إعادة استخدام مياه الصرف",
+          "scale_1_numerator": "تكاليف الإلتزام بالبرنامج العام الحالي",
+          "scale_1_denominator": "العام السابق",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "تكاليف تنفيذ متطلبات ISO العام الحالي",
+          "scale_2_denominator": "العام السابق",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "تكاليف معالجة المياه العام الحالي",
+          "scale_3_denominator": "العام السابق",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_3": {
+          "title": "إدارة المخاطر البيئية",
+          "scale_1": "الوفر في الطاقة نتيجة التحسينات",
+          "scale_2": "معدل استخدام الطاقة المتجددة",
+          "scale_3": "إدارة التخلص من النفايات الخطرة",
+          "scale_1_numerator": "معدلات الاستهلاك أخر الفترة – أول الفترة",
+          "scale_1_denominator": "أول الفترة",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "نسبة استخدام الطاقة المتجددة",
+          "scale_2_denominator": "إجمالي الطاقة",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "تكاليف نقل والتخلص من النفايات العام الحالي",
+          "scale_3_denominator": "السابق",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_4": {
+          "title": "السياسات والبرامج",
+          "scale_1": "سياسات وبرامج استخدام الطاقة",
+          "scale_2": "سياسات وبرامج الحفاظ علي الموارد",
+          "scale_3": "سياسات وبرامج الحفاظ علي المياه",
+          "scale_1_numerator": "عدد الأهداف المتعلقة بالطاقة",
+          "scale_1_denominator": "إجمالي الأهداف البيئية",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "عدد الأهداف المتعلقة بالحفاظ علي الموارد",
+          "scale_2_denominator": "إجمالي الأهداف البيئية",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "عدد الأهداف المتعلقة بالمياه",
+          "scale_3_denominator": "إجمالي الأهداف البيئية",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_5": {
+          "title": "الإنبعاثات",
+          "scale_1": "تخفيض إنبعاثات غازات الإحتباس الحراري",
+          "scale_2": "تخفيض إنبعاثات المواد المستنذفة للأوزون",
+          "scale_3": "تخفيض إنبعاثات الأكاسيد (النيتروجين-الكبريت)",
+          "scale_1_numerator": "كمية غازات الاحتباس الحراري أخر الفترة",
+          "scale_1_denominator": "أول الفترة",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "مقدار المواد المستنفذة للأذون أخر الفترة",
+          "scale_2_denominator": "أول الفترة",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "مقدار انبعاثات الأكسيد أخر الفترة",
+          "scale_3_denominator": "أول الفترة",
+          "scale_3_percentage": "الأهمية النسبية"
+        }
+      },
+      "governance_and_risk_management": {
+        "title": "الحوكمة و إدارة المخاطر",
+        "item_1": {
+          "title": "حقوق المساهمين",
+          "scale_1": "نصيب السهم من الأرباح",
+          "scale_2": "نمو أسعار الأسهم",
+          "scale_3": "حقوق التصويت للأقلية",
+          "scale_1_numerator": "نصيب السهم من الأرباح العام الحالي",
+          "scale_1_denominator": "العام السابق",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "(سعر السهم أخر العام – أول العام)",
+          "scale_2_denominator": "أول العام",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "نسب تصويت الأقلية",
+          "scale_3_denominator": "إجمالي حقوق التصويت",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_2": {
+          "title": "إعداد التقارير المالية وتقارير الاستدامة",
+          "scale_1": "الإلتزام بالسياسات والمعايير المحاسبية",
+          "scale_2": "أتعاب مراجع الحسابات",
+          "scale_3": "معالجة التقارير المالية الفترية",
+          "scale_1_numerator": "عدد ملاحظات المراجع علي التقارير العام الحالي",
+          "scale_1_denominator": "السابق",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "أتعاب المراجع العام الحالي – العام السابق",
+          "scale_2_denominator": "العام السابق",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "عدد الملاحظات في التقارير المالية ربع السنوية",
+          "scale_3_denominator": "عدد الملاحظات في التقارير السنوية",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_3": {
+          "title": "الشفافية والإفصاح",
+          "scale_1": "الإفصاح عن نمو حجم المنشآت التابعة والفروع",
+          "scale_2": "الإفصاح عن المعلومات المالية المستقبلية",
+          "scale_3": "الإفصاح عن الأطراف ذوي العلاقة",
+          "scale_1_numerator": "إجمالي الأصول بالفروع",
+          "scale_1_denominator": "إجمالي أصول المنشأة ككل",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "معدل العائد المتوقع علي رأس المال المستثمر في المشروعات المستقبلية",
+          "scale_2_denominator": "",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "المشتريات من الأطراف ذوي العلاقة",
+          "scale_3_denominator": "إجمالي المشتريات",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_4": {
+          "title": "مساءلة مجلس الإدارة",
+          "scale_1": "توافر خاصية الإستقلال",
+          "scale_2": "توافر خاصية الكفاءة والتخصص",
+          "scale_3": "نمو مكافآت مجلس الإدارة",
+          "scale_1_numerator": "عدد الأعضاء المستقلين بالمجلس",
+          "scale_1_denominator": "إجمالي الأعضاء",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "عدد الأعضاء الخبرة في الجوانب المحاسبية",
+          "scale_2_denominator": "إجمالي الأعضاء",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "(مكافآت المجلس العام الحالي- العام السابق)",
+          "scale_3_denominator": "العام السابق",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_5": {
+          "title": "الإدارة الاستراتيجية للمخاطر",
+          "scale_1": "المنفق علي تحليل البيانات والتنبؤ بالأسواق",
+          "scale_2": "الصيانة الوقائية وزيادة الأمان",
+          "scale_3": "التدريب للحماية من المخاطر",
+          "scale_1_numerator": "تكاليف دراسة الأسواق",
+          "scale_1_denominator": "إجمالي التكاليف البيعية",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "تكاليف حماية الأصول والمخازن",
+          "scale_2_denominator": "إجمالي تكاليف الصيانة",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "تكاليف تدريب المخاطر",
+          "scale_3_denominator": "إجمالي تكاليف التدريب",
+          "scale_3_percentage": "الأهمية النسبية"
+        }
+      },
+      "Business_ethics": {
+        "title": "أخلاقيات الأعمال",
+        "item_1": {
+          "title": "اختيار الكفاءات",
+          "scale_1": "وضوح لوائح الاختيار",
+          "scale_2": "تكافؤ الفرص",
+          "scale_3": "نسبة التعيين من الاستقطاب",
+          "scale_1_numerator": "معدل تفعيل بنود اللائحة عند اختيار الكفاءات",
+          "scale_1_denominator": "",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "عدد مسابقات الاختيار العام الحالي",
+          "scale_2_denominator": "مسابقات العام السابق",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "عدد من تم اختيارهم",
+          "scale_3_denominator": "إجمالي الاستقطاب",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_2": {
+          "title": "تحقيق العدالة الوظيفية",
+          "scale_1": "معايير ترقية الكفاءات",
+          "scale_2": "لوائح تقييم الأداء",
+          "scale_3": "عدالة المكافآت والحوافز",
+          "scale_1_numerator": "معدل تفعيل بنود اللائحة لترقية الكفاءات",
+          "scale_1_denominator": "",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "عدد بنود تقييم الأداء المفعلة",
+          "scale_2_denominator": "إجمالي عدد البنود",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "(مكافآت العام الحالي/ العام السابق)",
+          "scale_3_denominator": "(تقييم العام الحالي/ السابق)",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_3": {
+          "title": "آداب وسلوك المهنة",
+          "scale_1": "محتوي مدونة سلوك وأخلاقيات المهنة",
+          "scale_2": "ميثاق الشرف الأخلاقي",
+          "scale_3": "تحفيز التعاون",
+          "scale_1_numerator": "عدد البنود المفعلة",
+          "scale_1_denominator": "إجمالي بنود المدونة",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "عدد بنود الميثاق المفعلة",
+          "scale_2_denominator": "إجمالي بنود الميثاق",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "تكاليف التدريب علي التعاون وإدارة فرق العمل",
+          "scale_3_denominator": "إجمالي تكاليف التدريب",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_4": {
+          "title": "الرقابة الذاتية",
+          "scale_1": "الترشيد",
+          "scale_2": "تحفيز الأمانة",
+          "scale_3": "تحسين الوعي",
+          "scale_1_numerator": "الوفر في الموارد العام الحالي",
+          "scale_1_denominator": "الوفر في الموارد العام السابق",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "المنفق علي تشجيع الموظفين",
+          "scale_2_denominator": "إجمالي الجوائز السنوية",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "المنفق علي التثقيف الأخلاقي",
+          "scale_3_denominator": "إجمالي النفقات التثقيفية",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_5": {
+          "title": "الحفاظ علي الخصوصية",
+          "scale_1": "سياسات الحفاظ علي أسرار العملاء",
+          "scale_2": "تحفيز العاملين للحفاظ علي أسرار الصناعة",
+          "scale_3": "تفعيل كلمات المرور الخاصة",
+          "scale_1_numerator": "عدد مشاكل السرية التي تم حلها",
+          "scale_1_denominator": "إجمالي عدد المشاكل",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "تكاليف تأمين المعلومات",
+          "scale_2_denominator": "إجمالي تكاليف التصنيع",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "عدد كلمات المرور",
+          "scale_3_denominator": "إجمالي عدد موظفي تكنولوجيا المعلومات",
+          "scale_3_percentage": "الأهمية النسبية"
+        }
+      },
+      "seventh_menu": {
+        "title": "حقوق الإنسان وجودة الحياة",
+        "item_1": {
+          "title": "الرعاية الصحية",
+          "scale_1": "مستوى الصحة",
+          "scale_2": "قابلية الفرد للعلاج",
+          "scale_3": "مستوى الخدمات العلاجية",
+          "scale_1_numerator": "عدد مرات إستخدام الموظف لكشف التأمين الصحي",
+          "scale_1_denominator": "عدد مرات العام السابق",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "عدد مرات استجابة الموظف",
+          "scale_2_denominator": "للكشف بالتأمين الصحي",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "تكاليف مُساهمة المُنشأة في علاج الموظفين",
+          "scale_3_denominator": "التكاليف الإدارية",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_2": {
+          "title": "المشاركة في الحياة العامة",
+          "scale_1": "التمكين من المشاركة السياسية",
+          "scale_2": "دعم الروح الإيجابية",
+          "scale_3": "المشاركة النوادى الاجتماعية والرياضية",
+          "scale_1_numerator": "عدد مرات السماح للذهاب إلي الانتخابات",
+          "scale_1_denominator": "إجمالي الانتخابات",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "نفقات تحفيز المبادرات",
+          "scale_2_denominator": "التكاليف الادارية",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "تكاليف اشتراك المُنشأة بالنوادي",
+          "scale_3_denominator": "التكاليف الإدارية",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_3": {
+          "title": "التصدي للفساد",
+          "scale_1": "الشفافية والانفتاح",
+          "scale_2": "نشر التكنولوجيا الذكية",
+          "scale_3": "تفعيل ثقافة رفض الفساد",
+          "scale_1_numerator": "نسبة المعلومات المتاحة",
+          "scale_1_denominator": "إجمالي المعلومات المطلوب معرفتها",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "عدد الكاميرات الذكية",
+          "scale_2_denominator": "عدد الكاميرات",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "المنفق علي ندوات التثقيف والوعي",
+          "scale_3_denominator": "التكاليف الإدارية",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_4": {
+          "title": "ظروف العمل المادية والمعنوية",
+          "scale_1": "تهيئة بيئة العمل",
+          "scale_2": "تحسين الأنماط القيادية",
+          "scale_3": "تطوير نظم الاشراف",
+          "scale_1_numerator": "تكاليف الاحتفاليات والاجتماعيات",
+          "scale_1_denominator": "التكاليف الادارية",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "تكاليف تدريب وتطوير الإدارة",
+          "scale_2_denominator": "تكاليف التدريب",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "تكاليف تطوير الاتصال والتواصل",
+          "scale_3_denominator": "التكاليف الإدارية",
+          "scale_3_percentage": "الأهمية النسبية"
+        },
+        "item_5": {
+          "title": "التوازن بين الحياة الشخصية والوظيفية",
+          "scale_1": "الامان الوظيفى",
+          "scale_2": "الرضا العام عن الحياة",
+          "scale_3": "العلاقات الاجتماعية",
+          "scale_1_numerator": "عدد الموظفين الذين تركوا العمل العام الحالي",
+          "scale_1_denominator": "العام السابق",
+          "scale_1_percentage": "الأهمية النسبية",
+          "scale_2_numerator": "عدد شكاوي الموظفين العام الحالي",
+          "scale_2_denominator": "العام السابق",
+          "scale_2_percentage": "الأهمية النسبية",
+          "scale_3_numerator": "عدد المشاكل بين الموظفين العام الحالي",
+          "scale_3_denominator": "العام السابق",
+          "scale_3_percentage": "الأهمية النسبية"
+        }
+      }
+    }
+  };
+
+  function login() {
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('appScreen').classList.remove('hidden');
+    renderAll();
+  }
+
+  function getKey(menuKey, itemIdx, scaleIdx, field) {
+    return menuKey + '.item_' + itemIdx + '.scale_' + scaleIdx + '_' + field;
+  }
+
+  function getVal(menuKey, itemIdx, scaleIdx, field, def) {
+    var k = getKey(menuKey, itemIdx, scaleIdx, field);
+    return data[k] !== undefined ? data[k] : def;
+  }
+
+  function setVal(menuKey, itemIdx, scaleIdx, field, val) {
+    var k = getKey(menuKey, itemIdx, scaleIdx, field);
+    var parsed = parseFloat(val);
+    data[k] = isNaN(parsed) ? 0 : parsed;
+    updateScaleTotal(menuKey, itemIdx, scaleIdx);
+  }
+
+  function getTotalForScale(menuKey, itemIdx, scaleIdx) {
+    var num = getVal(menuKey, itemIdx, scaleIdx, 'numerator', 1);
+    var den = getVal(menuKey, itemIdx, scaleIdx, 'denominator', 1);
+    var pct = getVal(menuKey, itemIdx, scaleIdx, 'percentage', 0.33);
+    if (den === 0) return 0;
+    return (num / den) * pct;
+  }
+
+  function getTotalSubMenu(menuKey, itemIdx) {
+    return (
+      getTotalForScale(menuKey, itemIdx, 1) +
+      getTotalForScale(menuKey, itemIdx, 2) +
+      getTotalForScale(menuKey, itemIdx, 3)
+    ) / subMenuLevels;
+  }
+
+  function getTotalMainMenu(menuKey) {
+    var sum = 0;
+    for (var i = 1; i <= subMenuLevels; i++) {
+      sum += parseFloat(getTotalSubMenu(menuKey, i).toFixed(3));
+    }
+    return sum / (menuOrder.length - 1);
+  }
+
+  function updateScaleTotal(menuKey, itemIdx, scaleIdx) {
+    var el = document.getElementById('total_' + scaleIdx);
+    if (el) el.textContent = getTotalForScale(menuKey, itemIdx, scaleIdx).toFixed(2);
+  }
+
+  function selectItem(menuKey, itemIdx) {
+    selectedMenuKey = menuKey;
+    selectedItem = itemIdx;
+    renderAll();
+  }
+
+  function renderMenuBar() {
+    var tr = translations[lang];
+    var bar = document.getElementById('menuBar');
+    bar.innerHTML = '';
+
+    menuOrder.forEach(function(mKey) {
+      var itemDiv = document.createElement('div');
+      itemDiv.className = 'menu-item' + (mKey === selectedMenuKey ? ' active-menu' : '');
+
+      if (mKey === 'results_screen') {
+        itemDiv.innerHTML = '📊 ' + tr.results_screen;
+        itemDiv.onclick = function() { selectItem('results_screen', 1); };
+      } else {
+        itemDiv.innerHTML = '🏠 ' + tr[mKey].title;
+        var drop = document.createElement('div');
+        drop.className = 'dropdown';
+
+        for (var i = 1; i <= subMenuLevels; i++) {
+          (function(idx) {
+            var sub = document.createElement('div');
+            sub.className = 'dropdown-item' + (mKey === selectedMenuKey && idx === selectedItem ? ' active-sub' : '');
+            sub.textContent = tr[mKey]['item_' + idx].title;
+            sub.onclick = function(e) {
+              e.stopPropagation();
+              selectItem(mKey, idx);
+            };
+            drop.appendChild(sub);
+          })(i);
+        }
+        itemDiv.appendChild(drop);
+      }
+      bar.appendChild(itemDiv);
+    });
+  }
+
+  function renderForm() {
+    var tr = translations[lang];
+    var itemObj = tr[selectedMenuKey]['item_' + selectedItem];
+    document.getElementById('appBarTitle').textContent = itemObj.title;
+
+    var container = document.getElementById('formContainer');
+    container.innerHTML = '';
+
+    for (var s = 1; s <= 3; s++) {
+      var num = getVal(selectedMenuKey, selectedItem, s, 'numerator', 1);
+      var den = getVal(selectedMenuKey, selectedItem, s, 'denominator', 1);
+      var pct = getVal(selectedMenuKey, selectedItem, s, 'percentage', 0.33);
+      var tot = getTotalForScale(selectedMenuKey, selectedItem, s).toFixed(2);
+
+      var block = document.createElement('div');
+      block.innerHTML =
+        '<div class="scale-header">' + itemObj['scale_' + s] + '</div>' +
+        '<div class="scale-body">' +
+          '<div class="field-group">' +
+            '<label>' + (itemObj['scale_' + s + '_numerator'] || '&nbsp;') + '</label>' +
+            '<div class="field-card"><input type="number" step="any" value="' + num + '" oninput="setVal(\'' + selectedMenuKey + '\',' + selectedItem + ',' + s + ',\'numerator\',this.value)" /></div>' +
+          '</div>' +
+          '<div class="field-group">' +
+            '<label>' + (itemObj['scale_' + s + '_denominator'] || '&nbsp;') + '</label>' +
+            '<div class="field-card"><input type="number" step="any" value="' + den + '" oninput="setVal(\'' + selectedMenuKey + '\',' + selectedItem + ',' + s + ',\'denominator\',this.value)" /></div>' +
+          '</div>' +
+          '<div class="field-group">' +
+            '<label>' + (itemObj['scale_' + s + '_percentage'] || '&nbsp;') + '</label>' +
+            '<div class="field-card"><input type="number" step="0.01" value="' + pct + '" oninput="setVal(\'' + selectedMenuKey + '\',' + selectedItem + ',' + s + ',\'percentage\',this.value)" /></div>' +
+          '</div>' +
+          '<div class="field-group">' +
+            '<label style="text-align:center">' + tr.total + '</label>' +
+            '<div class="field-card"><div class="total-box" id="total_' + s + '">' + tot + '</div></div>' +
+          '</div>' +
+        '</div>';
+      container.appendChild(block);
+    }
+  }
+
+  function renderResults() {
+    var tr = translations[lang];
+    document.getElementById('appBarTitle').textContent = tr.results_screen;
+    var wrap = document.getElementById('resultsContainer');
+    wrap.innerHTML = '';
+
+    for (var m = 0; m < menuOrder.length - 1; m++) {
+      var mKey = menuOrder[m];
+      var mObj = tr[mKey];
+      var mTotal = getTotalMainMenu(mKey).toFixed(3);
+
+      var subRows = '';
+      for (var i = 1; i <= subMenuLevels; i++) {
+        subRows +=
+          '<div class="res-sub-row">' +
+            '<span>' + mObj['item_' + i].title + '</span>' +
+            '<span class="val">' + getTotalSubMenu(mKey, i).toFixed(3) + '</span>' +
+          '</div>';
+      }
+
+      var card = document.createElement('div');
+      card.className = 'res-card';
+      card.innerHTML =
+        '<div class="res-main-title">' + mObj.title + '</div>' +
+        '<div class="res-main-total">' + mTotal + '</div>' +
+        '<div class="res-sub-list">' + subRows + '</div>';
+      wrap.appendChild(card);
+    }
+  }
+
+  function renderAll() {
+    var tr = translations[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('langBtn').textContent = lang === 'ar' ? '🌐 English' : '🌐 عربي';
+    document.getElementById('lblSignInTitle').textContent = tr.signInTitle;
+    document.getElementById('lblEmail').textContent = tr.email;
+    document.getElementById('lblPassword').textContent = tr.password;
+    document.getElementById('btnSignIn').textContent = tr.signIn;
+
+    renderMenuBar();
+    if (selectedMenuKey === 'results_screen') {
+      document.getElementById('formContainer').classList.add('hidden');
+      document.getElementById('resultsContainer').classList.remove('hidden');
+      renderResults();
+    } else {
+      document.getElementById('formContainer').classList.remove('hidden');
+      document.getElementById('resultsContainer').classList.add('hidden');
+      renderForm();
+    }
+  }
+
+  function toggleLang() {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    renderAll();
+  }
+
+  renderAll();
+</script>
+</body>
+</html>
